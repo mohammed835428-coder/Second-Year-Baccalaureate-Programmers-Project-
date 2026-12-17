@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحوسبة الطرفية والمدن الذكية - المشروع البحثي الثاني</title>
+    <style>
+        :root {
+            --primary-teal: #0b5351;
+            --secondary-teal: #117a77;
+            --light-teal-bg: #e6f4f3;
+            --soft-gray-bg: #f8fafc;
+            --border-color: #cbd5e1;
+            --text-dark: #1e293b;
+            --text-muted: #475569;
+            --accent-gold: #d97706;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f6;
+            color: var(--text-dark);
+            line-height: 1.8;
+            padding: 15px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border-top: 8px solid var(--primary-teal);
+        }
+
+        /* الترويسة الرسمية */
+        .official-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 25px 30px;
+            background: var(--soft-gray-bg);
+            border-bottom: 2px solid var(--border-color);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary-teal);
+        }
+
+        .header-right, .header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .header-left {
+            text-align: left;
+        }
+
+        /* عنوان البحث الرئيسي */
+        .hero-banner {
+            padding: 35px 30px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-teal) 0%, var(--secondary-teal) 100%);
+            color: #ffffff;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.18);
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .hero-banner h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .main-question-box {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--text-dark);
+            padding: 16px 22px;
+            border-radius: 10px;
+            max-width: 850px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-right: 5px solid var(--accent-gold);
+            text-align: right;
+        }
+
+        .main-question-box strong {
+            color: var(--primary-teal);
+        }
+
+        /* المحتوى الداخلي */
+        .content-body {
+            padding: 30px;
+        }
+
+        .ref-note {
+            background: var(--light-teal-bg);
+            border-right: 4px solid var(--primary-teal);
+            padding: 14px 18px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            color: var(--text-dark);
+        }
+
+        /* الجداول المتجاوبة */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0 30px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+            background: #ffffff;
+        }
+
+        th {
+            background-color: var(--primary-teal);
+            color: #ffffff;
+            font-weight: 700;
+            padding: 14px 16px;
+            text-align: right;
+            font-size: 0.98rem;
+        }
+
+        td {
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        tr:hover td {
+            background-color: #f1f5f9;
+        }
+
+        /* العناوين والأقسام */
+        .section-card {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 2px dashed var(--border-color);
+        }
+
+        .student-meta {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: var(--soft-gray-bg);
+            padding: 12px 18px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 15px;
+            font-weight: 700;
+            color: var(--primary-teal);
+            font-size: 0.95rem;
+        }
+
+        .question-title {
+            background: var(--light-teal-bg);
+            color: var(--primary-teal);
+            padding: 15px 20px;
+            border-radius: 10px;
+            border-right: 6px solid var(--primary-teal);
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: var(--secondary-teal);
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 22px 0 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        h3::before {
+            content: "◆";
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+        }
+
+        p {
+            margin-bottom: 14px;
+            text-align: justify;
+            font-size: 1.02rem;
+        }
+
+        ul, ol {
+            margin: 12px 25px 18px 0;
+        }
+
+        li {
+            margin-bottom: 10px;
+            font-size: 1.02rem;
+        }
+
+        li strong {
+            color: var(--primary-teal);
+        }
+
+        /* صندوق الخلاصة */
+        .conclusion-box {
+            background: linear-gradient(to left, #e6f4f3, #f0fdf4);
+            border: 2px solid var(--secondary-teal);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .conclusion-box h3 {
+            margin-top: 0;
+            color: var(--primary-teal);
+            font-size: 1.3rem;
+        }
+
+        /* المراجع والتذييل */
+        .references {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--soft-gray-bg);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .references h4 {
+            color: var(--primary-teal);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .footer {
+            background: var(--primary-teal);
+            color: #ffffff;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+
+        /* شريط تنقل سريع */
+        .quick-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            padding: 15px;
+            background: #f1f5f9;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .quick-nav a {
+            text-decoration: none;
+            background: #ffffff;
+            color: var(--primary-teal);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            border: 1px solid var(--primary-teal);
+            transition: all 0.2s;
+        }
+
+        .quick-nav a:hover {
+            background: var(--primary-teal);
+            color: #ffffff;
+        }
+
+        @media (max-width: 650px) {
+            body { padding: 8px; }
+            .content-body { padding: 18px; }
+            .hero-banner h1 { font-size: 1.45rem; }
+            .header-left { text-align: right; }
+            .question-title { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- الترويسة -->
+    <div class="official-header">
+        <div class="header-right">
+            <span>جمهورية مصر العربية</span>
+            <span>وزارة التربية والتعليم والتعليم الفني</span>
+            <span>مادة: البرمجة والذكاء الاصطناعي (التعلم القائم على المشروعات PBL)</span>
+        </div>
+        <div class="header-left">
+            <span>الصف: الثاني الثانوي (بكالوريا)</span>
+            <span>العام الدراسي: 2026 / 2027</span>
+            <span>المصدر: كتاب الوزارة (الدرس 1-1: التقنيات الناشئة البارزة)</span>
+        </div>
+    </div>
+
+    <!-- البانر الرئيسي -->
+    <div class="hero-banner">
+        <div class="hero-badge">المشروع البحثي الثاني — استراتيجية التعلم القائم على المشروعات (PBL)</div>
+        <h1>الحوسبة الطرفية والمدن الذكية: نحو كفاءة أعلى في استهلاك الطاقة</h1>
+        <div class="main-question-box">
+            <strong>سؤال البحث الرئيس:</strong> إلى أي مدى تسهم الحوسبة الطرفية (Edge Computing) في تقليل استهلاك الطاقة في أنظمة المدن الذكية مقارنة بالاعتماد الكلي على الحوسبة السحابية (Cloud Computing)؟
+        </div>
+    </div>
+
+    <!-- روابط تنقل سريعة -->
+    <nav class="quick-nav">
+        <a href="#intro">المقدمة</a>
+        <a href="#q1">المحور 1: المفهوم</a>
+        <a href="#q2">المحور 2: التطبيقات</a>
+        <a href="#q3">المحور 3: المقارنة</a>
+        <a href="#q4">المحور 4: تقليل البيانات</a>
+        <a href="#q5">المحور 5: التقييم والحدود</a>
+        <a href="#conclusion">الخلاصة والمراجع</a>
+    </nav>
+
+    <div class="content-body">
+        <!-- المقدمة -->
+        <section id="intro">
+            <div class="ref-note">
+                <strong>تمهيد بحثي:</strong> تتوسع المدن الذكية في نشر ملايين المستشعرات والكاميرات وأجهزة إنترنت الأشياء (IoT) لإدارة المرور، والطاقة، والمرافق العامة. يبحث هذا المشروع كيف تعيد <strong>الحوسبة الطرفية (Edge Computing)</strong> توزيع معالجة البيانات بالقرب من مصدرها لخفض استهلاك الطاقة وتقليل زمن الاستجابة.
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المحور البحثي</th>
+                            <th>السؤال الفرعي الموجه للبحث</th>
+                            <th>الهدف التحليلي</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>المحور الأول</strong></td>
+                            <td>ما المقصود بالحوسبة الطرفية وكيف تختلف عن الحوسبة السحابية؟</td>
+                            <td>تحديد البنية المعمارية ومكان معالجة البيانات لكل نموذج.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>المحور الثاني</strong></td>
+                            <td>ما أبرز تطبيقات الحوسبة الطرفية في أنظمة المدن الذكية؟</td>
+                            <td>رصد الاستخدامات العملية في المرور، الإضاءة، والشبكات الذكية.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>المحور الثالث</strong></td>
+                            <td>كيف تؤثر الحوسبة الطرفية على استهلاك الطاقة وزمن الاستجابة؟</td>
+                            <td>مقارنة كفاءة الطاقة وتكلفة نقل البيانات بين الطرف والسحابة.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>المحور الرابع</strong></td>
+                            <td>كيف يسهم تقليل نقل البيانات إلى السحابة في ترشيد الطاقة؟</td>
+                            <td>تحليل أثر التصفية المحلية والضغط المسبق على الشبكات ومراكز البيانات.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>المحور الخامس</strong></td>
+                            <td>ما التحديات والحدود التي تواجه تطبيق الحوسبة الطرفية؟</td>
+                            <td>تقييم متطلبات الصيانة، الأمن السيبراني، والحاجة للتكامل الهجين.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- المحور الأول -->
+        <section id="q1" class="section-card">
+            <div class="student-meta">
+                <span>المحور الأول: الإطار المفاهيمي والمعماري</span>
+                <span>المجال: البنية التحتية للحوسبة</span>
+            </div>
+            <div class="question-title">1. ما المقصود بالحوسبة الطرفية (Edge Computing) وكيف تعمل؟</div>
+            <p>
+                <strong>الحوسبة الطرفية (Edge Computing)</strong> هي نموذج حوسبة موزع ينقل عمليات معالجة البيانات وتخزينها وتحليلها إلى أقرب نقطة ممكنة من مصدر توليد البيانات (مثل أجهزة الاستشعار، الكاميرات الذكية، أو البوابات الطرفية)، بدلاً من إرسال جميع البيانات الخام عبر الإنترنت إلى خوادم سحابية بعيدة.
+            </p>
+            <h3>الفرق الجوهري بين الحوسبة الطرفية والحوسبة السحابية</h3>
+            <ul>
+                <li><strong>موقع المعالجة:</strong> تتم المعالجة في الحوسبة الطرفية محلياً على الجهاز أو في عقدة قريبة جداً (Edge Node)، بينما تتم في الحوسبة السحابية داخل مراكز بيانات مركزية ضخمة تبعد مئات أو آلاف الكيلومترات.</li>
+                <li><strong>حجم البيانات المنقولة:</strong> ترسل الحوسبة الطرفية الملخصات والقرارات والإنذارات المهمة فقط إلى السحابة، في حين تتطلب الحوسبة السحابية التقليدية رفع التدفق الكامل للبيانات الخام باستمرار.</li>
+                <li><strong>زمن الاستجابة (Latency):</strong> توفر المعالجة الطرفية استجابة شبه فورية (أجزاء من الثانية)، وهو أمر حاسم للأنظمة اللحظية في المدن الذكية.</li>
+            </ul>
+        </section>
+
+        <!-- المحور الثاني -->
+        <section id="q2" class="section-card">
+            <div class="student-meta">
+                <span>المحور الثاني: التطبيقات العملية</span>
+                <span>المجال: أنظمة المدن الذكية</span>
+            </div>
+            <div class="question-title">2. تطبيقات الحوسبة الطرفية في ترشيد طاقة المدن الذكية</div>
+            <p>
+                تعتمد المدن الذكية على اتخاذ قرارات لحظية تقلل الهدر في الموارد والكهرباء دون انتظار أوامر من خوادم بعيدة:
+            </p>
+            <ul>
+                <li><strong>أنظمة الإضاءة الذكية للشوارع:</strong> تعالج أعمدة الإنارة المزودة بمستشعرات حركة وكاميرات طرفية البيانات محلياً لتخفيض شدة الإضاءة تلقائياً عند خلو الطريق ورفعها فور مرور مركبة أو مشاة، مما يوفر نسبة كبيرة من الكهرباء.</li>
+                <li><strong>إدارة المرور الذكي:</strong> تحلل الكاميرات الطرفية عند التقاطعات كثافة السيارات لحظياً وتضبط توقيت الإشارات المرورية محلياً لتقليل الازدحام وتقليل استهلاك الوقود والانبعاثات.</li>
+                <li><strong>الشبكات الكهربائية الذكية (Smart Grids):</strong> تراقب العدادات والمحولات الطرفية الأحمال الكهربائية في الأحياء وتوازن التوزيع فوراً لمنع الفاقد الكهربائي.</li>
+                <li><strong>إدارة المباني الذكية:</strong> تضبط وحدات التحكم الطرفية أجهزة التكييف والتهوية بناءً على عدد الأفراد الفعلي ودرجة الحرارة داخل كل غرفة.</li>
+            </ul>
+        </section>
+
+        <!-- المحور الثالث -->
+        <section id="q3" class="section-card">
+            <div class="student-meta">
+                <span>المحور الثالث: المقارنة التحليلية</span>
+                <span>المجال: كفاءة الطاقة والأداء</span>
+            </div>
+            <div class="question-title">3. مقارنة استهلاك الطاقة بين النموذج الطرفي والنموذج السحابي</div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>وجه المقارنة</th>
+                            <th>الحوسبة الطرفية (Edge Computing)</th>
+                            <th>الحوسبة السحابية الكاملة (Cloud Computing)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>استهلاك طاقة نقل البيانات</strong></td>
+                            <td>منخفض جداً؛ لأن معظم البيانات تُعالج محلياً ولا تُرسل عبر الشبكات لمسافات طويلة.</td>
+                            <td>مرتفع للغاية بسبب البث المستمر للبيانات الضخمة عبر شبكات الاتصال والموجهات.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>طاقة التبريد في مراكز البيانات</strong></td>
+                            <td>تخفف الضغط الحراري والكهربائي على مراكز البيانات السحابية العملاقة.</td>
+                            <td>تتطلب مراكز البيانات السحابية طاقة هائلة للتشغيل وأنظمة التبريد المستمرة.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>استهلاك طاقة الجهاز الطرفي</strong></td>
+                            <td>يزداد بشكل طفيف نتيجة تشغيل خوارزميات التحليل المحلي على شرائح موفرة للطاقة.</td>
+                            <td>منخفض على الجهاز نفسه، لكنه يسبب استهلاكاً أكبر في وحدات الإرسال اللاسلكي (Wi-Fi / 5G).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>زمن الاستجابة (Latency)</strong></td>
+                            <td>فوري (مللي ثانية)، مما يمنع تأخر القرارات الموفرة للطاقة.</td>
+                            <td>أبطأ نسبياً لتأثره بسرعة الإنترنت والازدحام الشبكي.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- المحور الرابع -->
+        <section id="q4" class="section-card">
+            <div class="student-meta">
+                <span>المحور الرابع: آليات توفير الطاقة</span>
+                <span>المجال: هندسة البيانات والشبكات</span>
+            </div>
+            <div class="question-title">4. كيف يؤدي تقليل نقل البيانات إلى خفض استهلاك الطاقة؟</div>
+            <p>
+                يستهلك نقل البت الواحد من البيانات لاسلكياً عبر الشبكات الخلوية أو الإنترنت طاقة تفوق بكثير طاقة معالجته محلياً داخل شريحة إلكترونية حديثة. وتعمل الحوسبة الطرفية على خفض هذه الطاقة عبر ثلاث آليات:
+            </p>
+            <ol>
+                <li><strong>التصفية المحلية (Data Filtering):</strong> استبعاد البيانات المكررة أو غير المهمة (مثل ساعات تسجيل الفيديو التي لا تحتوي على أي حركة) وعدم إرسالها للسحابة.</li>
+                <li><strong>الضغط والتجميع (Aggregation):</strong> دمج قراءات آلاف المستشعرات في تقارير موجزة دورية بدلاً من إرسال آلاف الرسائل المنفصلة كل ثانية.</li>
+                <li><strong>الاستدلال المحلي بالذكاء الاصطناعي (Edge AI):</strong> تنفيذ نماذج التعلم الآلي الخفيفة على الجهاز الطرفي لاتخاذ القرار مباشرة دون الحاجة لاتصال دائم بالسحابة.</li>
+            </ol>
+        </section>
+
+        <!-- المحور الخامس -->
+        <section id="q5" class="section-card">
+            <div class="student-meta">
+                <span>المحور الخامس: التقييم النقدي</span>
+                <span>المجال: التحديات والحلول الهجينة</span>
+            </div>
+            <div class="question-title">5. حدود وتحديات الاعتماد على الحوسبة الطرفية</div>
+            <p>
+                على الرغم من الكفاءة العالية للحوسبة الطرفية في توفير الطاقة، إلا أنها لا تلغي الحاجة إلى الحوسبة السحابية بالكامل بسبب عدة تحديات:
+            </p>
+            <ul>
+                <li><strong>محدودية القدرة الحاسوبية والتخزينية:</strong> الأجهزة الطرفية صغيرة الحجم ولا تستطيع تخزين البيانات التاريخية لسنوات أو تدريب نماذج الذكاء الاصطناعي الضخمة.</li>
+                <li><strong>تحديات الصيانة والتوزيع الجغرافي:</strong> انتشار آلاف العقد الطرفية في شوارع المدينة يتطلب خطط صيانة دورية وتحديثات برمجية مستمرة.</li>
+                <li><strong>الأمن السيبراني:</strong> وجود أجهزة معالجة في أماكن عامة يجعلها أكثر عرضة لمحاولات الاختراق أو العبث المادي مقارنة بمراكز البيانات المؤمّنة.</li>
+            </ul>
+        </section>
+
+        <!-- الخلاصة والمراجع -->
+        <section id="conclusion" class="conclusion-box">
+            <h3>الخلاصة والنتيجة البحثية</h3>
+            <p>
+                تسهم <strong>الحوسبة الطرفية (Edge Computing)</strong> بدرجة كبيرة وفعّالة في تقليل استهلاك الطاقة في أنظمة المدن الذكية مقارنة بالاعتماد الكلي على الحوسبة السحابية، وذلك من خلال تقليص حجم البيانات المنقولة عبر الشبكات، وتخفيف الأحمال عن مراكز البيانات، وتحقيق استجابة لحظية تمنع هدر الكهرباء والوقود. ومع ذلك، يظل <strong>النموذج الهجين (Hybrid Edge-Cloud Architecture)</strong> هو الحل الأمثل؛ حيث تتولى الحوسبة الطرفية المعالجة اللحظية السريعة وترشيد الطاقة ميدانياً، بينما تتولى السحابة التخزين طويل الأمد والتحليلات الاستراتيجية الكبرى.
+            </p>
+        </section>
+
+        <div class="references">
+            <h4>المصادر والمراجع المعتمدة</h4>
+            <ul>
+                <li>كتاب وزارة التربية والتعليم والتعليم الفني — مادة البرمجة والذكاء الاصطناعي (الصف الثاني الثانوي)، الدرس (1-1): التقنيات الناشئة البارزة.</li>
+                <li>دليل استراتيجية التعلم القائم على المشروعات (Project-Based Learning - PBL) للمرحلة الثانوية.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer">
+        المشروع البحثي الثاني — الحوسبة الطرفية والمدن الذكية | الصف الثاني الثانوي (2026 / 2027)
+    </div>
+</div>
+
+</body>
+</html>
